@@ -5,7 +5,7 @@
 > Łącznie unikalnych URL: **1219**
 
 
-## 📄 Artykuły naukowe (93)
+## Artykuły naukowe (93)
 
 - <https://aclanthology.org/2024.knowllm-1.5/>  
   _źródło: `Warstwowa Pamięć dla Agentów`_
@@ -168,7 +168,7 @@
 - <https://arxiv.org/pdf/2601.06112>  
   _źródło: `Seedowane benchmarki agentowe z lutego 2026`_
 
-## 🐙 Repozytoria GitHub (135)
+## Repozytoria GitHub (135)
 
 - <https://github.com/containers/bubblewrap>  
   _źródło: `Kto zatwierdził tego agenta? Ryzyka dostępu i odpo`, `Pętle nadzoru dla systemów wieloagentowych`_
@@ -331,7 +331,7 @@
 - <https://github.com/mackyle/sqlite/blob/master/ext/fts5/fts5.h>  
   _źródło: `Trwała pamięć i snapshoty w agentach`_
 
-## 🤖 ML / modele (21)
+## ML / modele (21)
 
 - <https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2506.07976/gradient.png>  
   _źródło: `Seedowane benchmarki agentowe z lutego 2026`_
@@ -376,7 +376,7 @@
 - <https://www.sbert.net/>  
   _źródło: `Hierarchiczna pamięć długoterminowa w HiMem`_
 
-## 📚 Dokumentacja (131)
+## Dokumentacja (131)
 
 - <https://sqlite.org/wal.html>  
   _źródło: `Agent TODO w PL: iteracyjny plan działania`, `Architektura trwałej pamięci agenta w SQLite`, `Bezpieczeństwo agentów AI w praktyce` +13_
@@ -539,7 +539,7 @@
 - <https://pytest-benchmark.readthedocs.io/en/latest/usage.html>  
   _źródło: `Projektowanie agentów z trwałą pamięcią semantyczn`_
 
-## 🔗 Inne zasoby (839)
+## Inne zasoby (839)
 
 - <https://json-schema.org/draft/2020-12/schema>  
   _źródło: `Agent‑memory Martian: fakty atomowe i nagrobki JSO`, `Bezpieczeństwo agentów AI w praktyce`, `Etapy pracy nierozdzielne` +17_
@@ -702,7 +702,7 @@
 - <http://localhost:8080>  
   _źródło: `Runtimy open source z wbudowanym mechanizmem hando`_
 
-## 📁 Katalogi źródłowe
+## Katalogi źródłowe
 
 Obszar `agent` zawiera **76** katalogów:
 
