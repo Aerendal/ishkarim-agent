@@ -1,103 +1,102 @@
 # ishkarim-agent
 
-> Architektury agentów AI: pamięć, checkpointy, handoff, ledger, pętle autonomiczne.
+> **Architektura długowiecznych agentów AI — pamięć, handoff, ledger decyzji**
 
-## Instalacja
+[![Tests](https://img.shields.io/badge/tests-passing-brightgreen)]()
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)]()
+[![License](https://img.shields.io/badge/license-MIT-green)]()
+[![CPU-only](https://img.shields.io/badge/CPU-only-orange)]()
+
+## Problem, który rozwiązujemy
+
+- Wzorce przekazywania stanu między sesjami agenta (checkpoint/restore)
+- Ledger decyzji — każda akcja agenta zapisana z kontekstem i uzasadnieniem
+- Handoff między agentami — strukturalne przekazanie zadania z kontekstem
+
+Pełna lista → [docs/PROBLEMS.md](docs/PROBLEMS.md)
+
+## Szybki start
 
 ```bash
+# Instalacja
 pip install -e projects/ishkarim-agent
+
+# Demo (10 sekund)
+python projects/ishkarim-agent/demo.py
 ```
 
-Lub lokalnie z tego repozytorium:
-
-```bash
-cd projects/ishkarim-agent
-pip install -e ".[dev]"
-```
-
-## Użycie
+## Użycie w kodzie
 
 ```python
 import ishkarim_agent as m
 
-# Lista dostępnych modułów
-print(m.MODULES)
-
-# Wczytaj indeks wiedzy
+# Wszystkie 76 katalogi wiedzy obszaru 'agent'
 docs = m.load_knowledge_index()
+print(f"{len(docs)} katalogów | obszar: {m.__area__}")
+
+# Narzędzia pomocnicze
+from ishkarim_agent.utils import read_work_md, extract_tags, extract_python_blocks
 ```
 
-## Obszar tematyczny
+## Dla kogo
 
-Ten projekt agreguje wiedzę z **76 katalogów** obszaru `agent`:
+- Autonomiczny asystent badawczy działający przez wiele dni z pamięcią między sesjami
+- Pipeline przetwarzania dokumentów z checkpointami (resume po awarii serwera)
+- Multi-agent system do analizy kodu z podziałem ról (reviewer, fixer, tester)
 
-- `5minutowe-skanowanie-priorytetow`
-- `AG2 i CrewAI 1.8.0 – długowieczni agenci i pamięć`
-- `AI in Games: 2025–26 Highlights`
-- `Agent TODO atomowy: kontrolowana ekspansja z plików`
-- `Agent TODO w PL: iteracyjny plan działania`
-- `Agent TODO z dokumentów architektura i SPEC`
-- `Agent zadań atomowych i iteracyjnych`
-- `Agent‑memory Martian: fakty atomowe i nagrobki JSON`
-- … i 68 więcej (pełna lista w [MODULES.md](MODULES.md))
+## Dokumentacja
 
-## Przykładowe źródła
+| Plik | Zawartość |
+|------|-----------|
+| [docs/PROBLEMS.md](docs/PROBLEMS.md) | Co rozwiązuje / czego nie / znane problemy |
+| [docs/api.md](docs/api.md) | Dokumentacja API |
+| [docs/overview.md](docs/overview.md) | Przegląd obszaru |
+| [docs/sources.md](docs/sources.md) | Źródłowe katalogi wiedzy |
+| [MODULES.md](MODULES.md) | Pełny indeks 76 katalogów |
 
-### 5minutowe-skanowanie-priorytetow
+## Testy i benchmarki
 
-# 5minutowe-skanowanie-priorytetow
-## 0-Metadane
-- Pliki: 1 (niepusty: README.md)
-- Tagi: priorytety, skanowanie, produktywność, workflow, GTD, ASCII-alias
-- Status: done
+```bash
+# Testy jednostkowe
+pytest tests/test_agent.py -v
 
-### AG2 i CrewAI 1.8.0 – długowieczni agenci i pamięć
+# Testy domenowe (z prawdziwymi danymi)
+pytest tests/test_agent_domain.py -v
 
-# WORK: AG2 i CrewAI 1.8.0 - dlugowieczni agenci i pamiec
-## 0-Metadane
-- Katalog: AG2 i CrewAI 1.8.0 - dlugowieczni agenci i pamiec
-- Pliki: 4 (bez placeholderow; pliki 01-04 zawieraja tresc, 05-60 sa puste)
-- Tagi: AG2, AutoGen, CrewAI, A2A, agenci, pamiec, warstwy-pamieci, HITL, offline-first, SQLite, sandbox, audit
-
-### AI in Games: 2025–26 Highlights
-
-# WORK: AI in Games: 2025–26 Highlights
-## 0-Metadane
-- Katalog: AI in Games: 2025–26 Highlights
-- Pliki: 17 (bez placeholderów, z 60 łącznie)
-- Tagi: AI-games-survey, taxonomy, LLM-agents, GOAP, HTN, BT, RL, multi-agent, PCG, world-models, Unreal, Unity, offline-deployment
-
+# Benchmarki wydajnościowe
+python benchmarks/bench_agent.py --quick
+```
 
 ## Struktura projektu
 
 ```
 ishkarim-agent/
-├── pyproject.toml        # installable package
+├── demo.py                    ← uruchom mnie
+├── pyproject.toml
 ├── README.md
-├── MODULES.md            # pełny indeks 76 katalogów-źródeł
-├── src/
-│   └── ishkarim_agent/
-│       ├── __init__.py   # publiczne API
-│       ├── utils.py      # wspólne narzędzia
-│       └── *.py          # kod wyekstrahowany z WORK.md
+├── MODULES.md                 ← 76 katalogów-źródeł
+├── docs/
+│   ├── PROBLEMS.md            ← co rozwiązuje / czego nie
+│   ├── api.md                 ← dokumentacja API
+│   ├── overview.md
+│   └── sources.md
+├── src/ishkarim_agent/
+│   ├── __init__.py            ← MODULES list + load_knowledge_index()
+│   ├── utils.py               ← read_work_md, extract_tags, extract_python_blocks
+│   └── snippets/              ← kod z WORK.md (referencyjny)
 ├── tests/
-│   ├── __init__.py
-│   └── test_agent.py
-└── docs/
-    ├── overview.md
-    └── sources.md
+│   ├── test_agent.py         ← testy jednostkowe
+│   └── test_agent_domain.py  ← testy domenowe
+└── benchmarks/
+    └── bench_agent.py        ← benchmarki wydajnościowe
 ```
 
-## Testy
+## Ograniczenia
 
-```bash
-pytest projects/ishkarim-agent/tests/ -v
-```
-
-## Źródło danych
-
-Katalogi źródłowe znajdują się w katalogu głównym repozytorium Ishkarim.
-Każdy katalog zawiera `WORK.md` (notatki badawcze) i `TAGS.md` (metadane).
+> ⚠️ To projekt **referencyjny** — wzorce i wiedza, nie gotowa biblioteka produkcyjna.
+> Przed wdrożeniem produkcyjnym przeczytaj [docs/PROBLEMS.md](docs/PROBLEMS.md).
 
 ---
-*Wygenerowano automatycznie przez `scripts/build_projects.py`*
+
+*Część ekosystemu [Ishkarim](../../README.md) — 76 katalogów wiedzy obszaru `agent`*
+*Wygenerowano: 2026-03-11 | `scripts/build_projects.py` + `scripts/enrich_projects.py`*
