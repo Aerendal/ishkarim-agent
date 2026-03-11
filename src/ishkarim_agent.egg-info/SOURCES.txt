@@ -1,0 +1,17 @@
+README.md
+pyproject.toml
+src/ishkarim_agent/__init__.py
+src/ishkarim_agent/agent.py
+src/ishkarim_agent/extracted.py
+src/ishkarim_agent/handoff.py
+src/ishkarim_agent/utils.py
+src/ishkarim_agent.egg-info/PKG-INFO
+src/ishkarim_agent.egg-info/SOURCES.txt
+src/ishkarim_agent.egg-info/dependency_links.txt
+src/ishkarim_agent.egg-info/requires.txt
+src/ishkarim_agent.egg-info/top_level.txt
+src/ishkarim_agent/snippets/__init__.py
+src/ishkarim_agent/snippets/agent.py
+src/ishkarim_agent/snippets/extracted.py
+src/ishkarim_agent/snippets/handoff.py
+tests/test_agent.py
